@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOODLE BRAIN™ — The World's Most Unnecessary Quiz</title>
+  <meta name="description" content="Zero value. Infinite laughs. Take the quiz your brain begged you not to take. Doodle. Review. Melt." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Caveat:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+</head>
+<body>
+
+<!-- ══════════ PRELOADER ══════════ -->
+<div id="preloader" aria-hidden="true">
+  <div class="pre-inner">
+    <div class="pre-logo" id="preLogo">DOODLE<span>BRAIN</span></div>
+    <div class="pre-bar"><div class="pre-fill" id="preFill"></div></div>
+    <div class="pre-pct" id="prePct">0%</div>
+    <div class="pre-note" id="preNote">warming up your brain…</div>
+  </div>
+</div>
+
+<!-- ══════════ CURSOR ══════════ -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"><span id="cursorLabel"></span></div>
+
+<!-- ══════════ THREE.JS CANVAS ══════════ -->
+<canvas id="webgl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ══════════ NAV ══════════ -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav-logo" data-hover id="logoBtn">
+    <span class="nav-logo-mark">🧠</span>
+    <span class="nav-logo-text">DOODLE<em>BRAIN</em></span>
+  </a>
+  <nav class="nav-links">
+    <a href="#quizzes" data-hover>Quizzes</a>
+    <a href="#doodle" data-hover>Doodle Wall</a>
+    <a href="#reviews" data-hover>Reviews</a>
+    <a href="#why" data-hover>Why?!</a>
+  </nav>
+  <div class="nav-right">
+    <div class="brain-status" title="Live brain status">
+      <span class="pulse-dot"></span>
+      <span id="brainStatusText">BRAIN: MELTING</span>
+    </div>
+    <a href="#quizzes" class="btn btn-small btn-pink" data-hover data-magnetic>TAKE A QUIZ →</a>
+    <button class="nav-burger" id="burger" aria-label="Open menu" data-hover><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#quizzes">Quizzes</a>
+  <a href="#doodle">Doodle Wall</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#why">Why?!</a>
+</div>
+
+<main id="top">
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-stickers" aria-hidden="true">
+      <span class="sticker s1" data-float>100% UNNECESSARY</span>
+      <span class="sticker s2" data-float>0% USEFUL</span>
+      <span class="sticker s3" data-float>★ CERTIFIED SILLY ★</span>
+      <span class="sticker s4" data-float>NO REFUNDS (IT'S FREE)</span>
+    </div>
+
+    <p class="hero-kicker" id="heroKicker">✦ THE INTERNET'S MOST POINTLESS DESTINATION ✦</p>
+
+    <h1 class="hero-title" aria-label="What the doodle?!">
+      <span class="line line-1"><span class="word" data-split>WHAT</span> <span class="word" data-split>THE</span></span>
+      <span class="line line-2"><span class="word word-doodle" data-split>DOODLE?!</span></span>
+    </h1>
+
+    <svg class="hero-squiggle" viewBox="0 0 600 40" aria-hidden="true">
+      <path id="squigglePath" d="M5 25 Q 40 5 75 25 T 145 25 T 215 25 T 285 25 T 355 25 T 425 25 T 495 25 T 565 25 T 595 25" fill="none" stroke="#FF4D8D" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+
+    <p class="hero-sub" id="heroSub">
+      Welcome to the quiz your brain <em>begged</em> you not to take.
+      Answer questions nobody asked. Get roasted by an algorithm
+      that has <strong>zero qualifications</strong> and <strong>full confidence</strong>.
+    </p>
+
+    <div class="hero-cta" id="heroCta">
+      <a href="#quizzes" class="btn btn-big btn-yellow" data-hover data-magnetic>
+        <span>START MELTING MY BRAIN</span><span class="btn-arrow">→</span>
+      </a>
+      <a href="#doodle" class="btn btn-big btn-ghost" data-hover data-magnetic>
+        <span>SKIP TO DOODLING</span>
+      </a>
+    </div>
+
+    <div class="hero-meta" id="heroMeta">
+      <span>⏱ 2 min of your life</span>
+      <span>·</span>
+      <span>🧠 0 brain cells harmed*</span>
+      <span>·</span>
+      <span>*allegedly</span>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">
+      <span>scroll for chaos</span>
+      <span class="scroll-arrow">↓</span>
+    </div>
+  </section>
+
+  <!-- ══════════ MARQUEE ══════════ -->
+  <div class="marquee marquee-pink" aria-hidden="true">
+    <div class="marquee-track" id="marquee1"></div>
+  </div>
+
+  <!-- ══════════ MANIFESTO ══════════ -->
+  <section class="manifesto" id="manifesto">
+    <p class="section-tag">✎ OUR SACRED MANIFESTO</p>
+    <h2 class="manifesto-text" id="manifestoText">
+      We believe the internet has enough serious quizzes. So we made one that asks about your snack habits, judges your life choices, and calls it science. Every question is useless. Every result is devastating. Every doodle is a masterpiece. This is not content. This is a <em>public service</em> — a very silly one.
+    </h2>
+    <p class="manifesto-sign">— The Doodle Brain Institute (est. just now)</p>
+  </section>
+
+  <!-- ══════════ STATS ══════════ -->
+  <section class="stats" id="stats">
+    <div class="stat-card" data-tilt>
+      <div class="stat-num" data-count="128473">0</div>
+      <div class="stat-label">🧠 brains melted</div>
+    </div>
+    <div class="stat-card" data-tilt>
+      <div class="stat-num" data-count="94210">0</div>
+      <div class="stat-label">✎ doodles drawn</div>
+    </div>
+    <div class="stat-card" data-tilt>
+      <div class="stat-num" data-count="31208">0</div>
+      <div class="stat-label">😭 people offended</div>
+    </div>
+    <div class="stat-card" data-tilt>
+      <div class="stat-num" data-count="99">0</div>
+      <div class="stat-label">% accuracy (trust us)</div>
+    </div>
+  </section>
+
+  <!-- ══════════ QUIZ LOBBY ══════════ -->
+  <section class="quizzes" id="quizzes">
+    <div class="section-head">
+      <p class="section-tag">🎯 PICK YOUR POISON</p>
+      <h2 class="section-title" data-split-title>CHOOSE YOUR <em>DOOM</em></h2>
+      <p class="section-sub">Six life-changing quizzes. Zero life-changing value. Pick one. Or pick all six and become a legend.</p>
+    </div>
+    <div class="quiz-grid" id="quizGrid"><!-- JS renders cards --></div>
+  </section>
+
+  <!-- ══════════ QUIZ RUNNER (overlay) ══════════ -->
+  <div class="quiz-overlay" id="quizOverlay" aria-hidden="true">
+    <div class="quiz-shell">
+      <button class="quiz-close" id="quizClose" data-hover aria-label="Close quiz">✕</button>
+      <div class="quiz-topbar">
+        <span class="quiz-name" id="quizName">QUIZ</span>
+        <span class="quiz-count" id="quizCount">1 / 8</span>
+      </div>
+      <div class="quiz-progress"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+      <div class="quiz-body" id="quizBody">
+        <p class="quiz-qnum" id="quizQnum">QUESTION 01</p>
+        <h3 class="quiz-question" id="quizQuestion">Loading…</h3>
+        <div class="quiz-options" id="quizOptions"></div>
+      </div>
+      <div class="quiz-result" id="quizResult" hidden>
+        <p class="result-kicker">✦ YOUR OFFICIAL RESULT ✦</p>
+        <div class="result-emoji" id="resultEmoji">🧠</div>
+        <h3 class="result-title" id="resultTitle">—</h3>
+        <p class="result-roast" id="resultRoast">—</p>
+        <div class="result-bars" id="resultBars"></div>
+        <div class="result-actions">
+          <button class="btn btn-yellow" id="retakeBtn" data-hover data-magnetic>↻ RETAKE</button>
+          <button class="btn btn-pink" id="shareBtn" data-hover data-magnetic>📋 COPY MY ROAST</button>
+          <button class="btn btn-ghost" id="backToLobbyBtn" data-hover data-magnetic>BACK TO LOBBY</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ DOODLE WALL ══════════ -->
+  <section class="doodle" id="doodle">
+    <div class="section-head">
+      <p class="section-tag">✎ THE DOODLE WALL</p>
+      <h2 class="section-title" data-split-title>DRAW SOMETHING <em>STUPID</em></h2>
+      <p class="section-sub">The internet's ugliest gallery. Draw below, pin it to the wall, and let the world judge you. That's the deal.</p>
+    </div>
+
+    <div class="doodle-stage">
+      <div class="doodle-tools">
+        <div class="tool-colors" id="toolColors">
+          <button class="swatch active" data-color="#111111" style="--c:#111111" data-hover aria-label="Ink black"></button>
+          <button class="swatch" data-color="#FF4D8D" style="--c:#FF4D8D" data-hover aria-label="Hot pink"></button>
+          <button class="swatch" data-color="#4D7CFE" style="--c:#4D7CFE" data-hover aria-label="Blue"></button>
+          <button class="swatch" data-color="#FF8A3D" style="--c:#FF8A3D" data-hover aria-label="Orange"></button>
+          <button class="swatch" data-color="#3DDC97" style="--c:#3DDC97" data-hover aria-label="Mint"></button>
+          <button class="swatch" data-color="#9B5DE5" style="--c:#9B5DE5" data-hover aria-label="Purple"></button>
+        </div>
+        <div class="tool-sizes" id="toolSizes">
+          <button class="size-btn" data-size="3" data-hover aria-label="Thin">·</button>
+          <button class="size-btn active" data-size="7" data-hover aria-label="Medium">•</button>
+          <button class="size-btn" data-size="14" data-hover aria-label="Thick">●</button>
+        </div>
+        <button class="btn btn-small btn-ghost" id="doodleClear" data-hover>🧹 CLEAR</button>
+        <button class="btn btn-small btn-pink" id="doodlePin" data-hover data-magnetic>📌 PIN TO WALL</button>
+      </div>
+      <div class="doodle-canvas-wrap">
+        <canvas id="doodleCanvas"></canvas>
+        <span class="doodle-hint" id="doodleHint">go on. draw a potato. we dare you.</span>
+      </div>
+    </div>
+
+    <div class="doodle-gallery" id="doodleGallery">
+      <p class="gallery-empty" id="galleryEmpty">The wall is empty. Coward. Draw something.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ REVIEWS ══════════ -->
+  <section class="reviews" id="reviews">
+    <div class="section-head">
+      <p class="section-tag">🌍 WALL OF FAME &amp; SHAME</p>
+      <h2 class="section-title" data-split-title>PEOPLE ARE <em>YELLING</em></h2>
+      <p class="section-sub">Real reviews from real humans across the planet. Some loved it. Some are still recovering. Leave yours — we read everything and cry a little.</p>
+    </div>
+
+    <div class="review-controls">
+      <div class="review-filters" id="reviewFilters">
+        <button class="chip active" data-filter="all" data-hover>ALL</button>
+        <button class="chip" data-filter="5" data-hover>★★★★★</button>
+        <button class="chip" data-filter="4" data-hover>★★★★</button>
+        <button class="chip" data-filter="3" data-hover>★★★</button>
+        <button class="chip" data-filter="2" data-hover>★★</button>
+        <button class="chip" data-filter="1" data-hover>★</button>
+      </div>
+      <div class="review-sort">
+        <label for="reviewSort">Sort:</label>
+        <select id="reviewSort" data-hover>
+          <option value="new">Newest first</option>
+          <option value="top">Most loved</option>
+          <option value="stars">Highest rated</option>
+          <option value="roast">Most roasted</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="review-grid" id="reviewGrid"><!-- JS renders --></div>
+
+    <form class="review-form" id="reviewForm">
+      <h3>✍️ LEAVE YOUR REVIEW (BE HONEST. WE CAN TAKE IT.)</h3>
+      <div class="form-row">
+        <input type="text" id="revName" placeholder="Your name (or alias, coward)" maxlength="30" required />
+        <input type="text" id="revCountry" placeholder="Country 🌍" maxlength="30" required />
+      </div>
+      <div class="form-row">
+        <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Star rating">
+          <button type="button" data-star="1" data-hover>★</button>
+          <button type="button" data-star="2" data-hover>★</button>
+          <button type="button" data-star="3" data-hover>★</button>
+          <button type="button" data-star="4" data-hover>★</button>
+          <button type="button" data-star="5" data-hover>★</button>
+        </div>
+        <span class="star-label" id="starLabel">Tap a star, legend</span>
+      </div>
+      <textarea id="revText" placeholder="Tell the world how this site ruined / saved your day…" maxlength="280" required></textarea>
+      <button type="submit" class="btn btn-yellow" data-hover data-magnetic>POST MY REVIEW →</button>
+    </form>
+  </section>
+
+  <!-- ══════════ WHY ══════════ -->
+  <section class="why" id="why">
+    <div class="section-head">
+      <p class="section-tag">❓ FREQUENTLY AVOIDED QUESTIONS</p>
+      <h2 class="section-title" data-split-title>WHY DOES THIS <em>EXIST?</em></h2>
+    </div>
+    <div class="faq-list" id="faqList">
+      <details class="faq" data-hover>
+        <summary>Is this scientifically accurate?<span class="faq-icon">+</span></summary>
+        <p>Absolutely not. Our research team is a goldfish named Gerald. Gerald has never been wrong, but Gerald also has a 3-second memory. Draw your own conclusions.</p>
+      </details>
+      <details class="faq" data-hover>
+        <summary>Why did my result roast me so hard?<span class="faq-icon">+</span></summary>
+        <p>The algorithm doesn't roast you. It simply reads your answers back to you in a funny voice. The truth hurts. The truth also has great comedic timing.</p>
+      </details>
+      <details class="faq" data-hover>
+        <summary>Can I share my doodle with the world?<span class="faq-icon">+</span></summary>
+        <p>Yes! Pin it to the Doodle Wall and it will be judged by strangers on every continent. That's not a threat. That's a promise.</p>
+      </details>
+      <details class="faq" data-hover>
+        <summary>Who made this?<span class="faq-icon">+</span></summary>
+        <p>A very caffeinated developer, a very patient goldfish, and approximately 4 million GSAP animations. No brains were harmed. Several were melted.</p>
+      </details>
+      <details class="faq" data-hover>
+        <summary>Is there a refund policy?<span class="faq-icon">+</span></summary>
+        <p>This site is free, which means you got exactly what you paid for: a life-changing quiz experience and a doodle wall. No refunds. All sales final. (There were no sales.)</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ══════════ MARQUEE 2 ══════════ -->
+  <div class="marquee marquee-yellow" aria-hidden="true">
+    <div class="marquee-track" id="marquee2"></div>
+  </div>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer">
+    <div class="footer-giant" aria-hidden="true">
+      <span data-split>DOODLE</span><span data-split>BRAIN</span>
+    </div>
+    <div class="footer-grid">
+      <div>
+        <p class="footer-logo">🧠 DOODLE<em>BRAIN</em>™</p>
+        <p class="footer-note">The world's most unnecessary quiz.<br/>Zero value. Infinite laughs.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#quizzes" data-hover>Quizzes</a>
+        <a href="#doodle" data-hover>Doodle Wall</a>
+        <a href="#reviews" data-hover>Reviews</a>
+        <a href="#top" data-hover>Back to top ↑</a>
+      </div>
+      <div class="footer-fact">
+        <p>🧠 Fun fact: you just read this.</p>
+        <p>© 2026 Doodle Brain Institute. No rights reserved. Take them. We don't need them.</p>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

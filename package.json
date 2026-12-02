@@ -1,0 +1,19 @@
+{
+  "name": "doodle-brain",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DOODLE BRAIN — the world's most unnecessary quiz. Zero value. Infinite laughs.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "vite": "^5.2.0"
+  }
+}
